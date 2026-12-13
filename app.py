@@ -13,81 +13,34 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-        @keyframes settleIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Pure black HUD canvas with subtle technical grid */
-        [data-testid="stAppViewContainer"],
-        [data-testid="stHeader"] {
-            background-color: #000000 !important;
-            background-image:
-                linear-gradient(to right, rgba(255, 30, 158, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 30, 158, 0.05) 1px, transparent 1px);
-            background-size: 36px 36px;
-            color: #F8FAFC !important;
-        }
-
-        [data-testid="stSidebar"] {
-            background-color: #030304 !important;
-            border-right: 1.5px solid #FF1E9E !important;
-        }
-
-        /* Chamfered HUD masthead */
-        .masthead {
-            animation: settleIn 0.35s ease-out both;
-            background: rgba(5, 6, 9, 0.92);
-            border: 1.5px solid #FF1E9E;
-            clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .kicker {
-            font-family: monospace;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: #FF1E9E;
-            margin-bottom: 0.35rem;
-        }
-
-        /* 3D chamfered/cut-corner buttons: neon sky-blue fill + neon pink outline */
         div.stButton,
         [data-testid="stPills"] [data-baseweb="button-group"] > div {
             position: relative;
             display: inline-block;
-            filter: drop-shadow(0 5px 0 #006E7A) drop-shadow(0 0 10px rgba(255, 30, 158, 0.55));
+            filter: drop-shadow(5px 6px 0px #FF1E9E) drop-shadow(0 0 14px rgba(255, 30, 158, 0.75));
             transition: transform 0.12s ease, filter 0.12s ease;
         }
 
         div.stButton:hover,
         [data-testid="stPills"] [data-baseweb="button-group"] > div:hover {
             transform: translate(-1px, -2px);
-            filter: drop-shadow(2px 7px 0 #008E9E) drop-shadow(0 0 15px rgba(255, 30, 158, 0.85));
+            filter: drop-shadow(7px 8px 0px #FF1E9E) drop-shadow(0 0 20px rgba(255, 30, 158, 0.95));
         }
 
         div.stButton:active,
         [data-testid="stPills"] [data-baseweb="button-group"] > div:active {
-            transform: translate(1px, 3px);
-            filter: drop-shadow(0 2px 0 #00525C) drop-shadow(0 0 8px rgba(0, 229, 255, 0.75));
+            transform: translate(3px, 4px);
+            filter: drop-shadow(2px 2px 0px #FF1E9E) drop-shadow(0 0 10px rgba(0, 229, 255, 0.85));
         }
 
         div.stButton > button,
         div.stButton > button[kind="primary"],
         [data-testid="stPills"] button {
-            background: linear-gradient(180deg, #5CF4FF 0%, #00E5FF 55%, #00B2CC 100%) !important;
+            background: #00E5FF !important;
             color: #000000 !important;
-            border: 2px solid #FF1E9E !important;
+            border: none !important;
             border-radius: 0px !important;
+            box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.45), 0 0 16px rgba(0, 229, 255, 0.75) !important;
             clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px) !important;
             padding: 0.65rem 1.5rem !important;
             font-weight: 800 !important;
@@ -96,64 +49,10 @@ st.markdown(
         }
 
         [data-testid="stPills"] button[aria-pressed="true"] {
-            background: linear-gradient(180deg, #A6FAFF 0%, #00E5FF 65%, #0093A8 100%) !important;
+            background: #38ECFF !important;
             color: #000000 !important;
-            box-shadow: inset 0 0 0 2px #FF1E9E !important;
+            box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.65), 0 0 20px rgba(0, 229, 255, 0.95) !important;
         }
-
-        textarea,
-        [data-baseweb="textarea"] > div,
-        [data-baseweb="input"] > div {
-            background-color: #040507 !important;
-            color: #F8FAFC !important;
-            border-color: #FF1E9E !important;
-            border-radius: 2px !important;
-        }
-
-        .verdict-box {
-            animation: settleIn 0.3s ease-out both;
-            background: #050609;
-            border: 1.5px solid #FF1E9E;
-            border-left-width: 6px;
-            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-            padding: 1rem 1.25rem;
-            margin: 0.85rem 0 1rem 0;
-        }
-
-        .verdict-real { border-left-color: #00E5FF; }
-        .verdict-fake { border-left-color: #FF1E9E; }
-
-        .bar-track {
-            width: 100%;
-            height: 11px;
-            background: #0D0F14;
-            border: 1px solid #FF1E9E;
-            margin-top: 0.65rem;
-            overflow: hidden;
-        }
-
-        .bar-fill-real { height: 100%; background: #00E5FF; transition: width 0.45s ease; }
-        .bar-fill-fake { height: 100%; background: #FF1E9E; transition: width 0.45s ease; }
-
-        .word-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.3rem 0.65rem;
-            margin: 0.22rem;
-            font-family: monospace;
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            border: 1.5px solid #FF1E9E;
-            clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
-            transition: transform 0.12s ease;
-        }
-
-        .word-chip:hover { transform: translateY(-2px); }
-        .chip-fake { background: #1A0412; color: #FF79C6; }
-        .chip-real { background: #031922; color: #00E5FF; }
-        .chip-score { font-size: 0.74rem; opacity: 0.9; }
     </style>
     """,
     unsafe_allow_html=True,
