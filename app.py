@@ -209,13 +209,16 @@ if analyze_clicked:
 
         tab_explain, tab_details = st.tabs(["Trigger Word Breakdown", "Cleaned Input Preview"])
 
-        with tab_explain:
+with tab_explain:
             c1, c2 = st.columns(2)
             with c1:
                 st.markdown("#### Signals Pushing Toward FAKE")
                 if top_fake:
                     chips_html = "".join(
-                        f'<span class="word-chip chip-fake">{w}<span class="chip-score">{s:.2f}</span></span>'
+                        f'<span style="display:inline-block; background:#1A0412; color:#FF79C6; '
+                        f'border:1.5px solid #FF1E9E; border-radius:4px; padding:4px 9px; '
+                        f'margin:4px 6px 4px 0; font-family:monospace; font-size:0.84rem; font-weight:700;">'
+                        f'{w} &nbsp;<span style="opacity:0.85;">{s:.2f}</span></span>'
                         for w, s in top_fake
                     )
                     st.markdown(chips_html, unsafe_allow_html=True)
@@ -226,7 +229,10 @@ if analyze_clicked:
                 st.markdown("#### Signals Pushing Toward REAL")
                 if top_real:
                     chips_html = "".join(
-                        f'<span class="word-chip chip-real">{w}<span class="chip-score">+{s:.2f}</span></span>'
+                        f'<span style="display:inline-block; background:#031922; color:#00E5FF; '
+                        f'border:1.5px solid #00E5FF; border-radius:4px; padding:4px 9px; '
+                        f'margin:4px 6px 4px 0; font-family:monospace; font-size:0.84rem; font-weight:700;">'
+                        f'{w} &nbsp;<span style="opacity:0.85;">+{s:.2f}</span></span>'
                         for w, s in top_real
                     )
                     st.markdown(chips_html, unsafe_allow_html=True)
