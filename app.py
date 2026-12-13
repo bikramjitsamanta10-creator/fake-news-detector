@@ -269,17 +269,17 @@ if analyze_clicked:
         verdict_color = "#00E5FF" if is_real else "#FF1E9E"
         bar_class = "bar-fill-real" if is_real else "bar-fill-fake"
 
-       st.markdown(
-    f"""
-    <div class="verdict-box {verdict_class}">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-            <span style="font-size:1.25rem; font-weight:800; color:{verdict_color};">{verdict_title}</span>
-            <span style="font-size:1rem; font-weight:700; color:#F8FAFC;">Confidence: {confidence:.1f}%</span>
-        </div>
-        <div class="bar-track">
-            <div class="{bar_class}" style="width: {confidence:.1f}%;"></div>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+        st.markdown(
+            f"""
+            <div class="verdict-box {verdict_class}">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                    <span style="font-size:1.25rem; font-weight:800; color:{verdict_color};">{verdict_title}</span>
+                    <span style="font-size:1rem; font-weight:700; color:#F8FAFC;">Confidence: {confidence:.1f}%</span>
+                </div>
+                <div class="bar-track">
+                    <div class="{bar_class}" style="width: {confidence:.1f}%;"></div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
