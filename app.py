@@ -24,7 +24,6 @@ st.markdown(
             }
         }
 
-        /* Full black canvas & sidebar */
         [data-testid="stAppViewContainer"],
         [data-testid="stHeader"] {
             background-color: #000000 !important;
@@ -36,7 +35,6 @@ st.markdown(
             border-right: 1.5px solid #FF1E9E !important;
         }
 
-        /* Masthead with neon pink border */
         .masthead {
             animation: settleIn 0.35s ease-out both;
             background: #06070A;
@@ -56,52 +54,44 @@ st.markdown(
             margin-bottom: 0.35rem;
         }
 
-        /* Neon sky-blue buttons with neon pink outline */
+        /* 3D sharp rhombus/diamond-ended styling ONLY on buttons & preset buttons */
+        div.stButton,
+        [data-testid="stPills"] [data-baseweb="button-group"] > div {
+            filter: drop-shadow(0 5px 0 #007A8A) drop-shadow(0 0 10px rgba(255, 30, 158, 0.55));
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+
+        div.stButton:hover,
+        [data-testid="stPills"] [data-baseweb="button-group"] > div:hover {
+            transform: translateY(-2px);
+            filter: drop-shadow(0 7px 0 #0097A7) drop-shadow(0 0 14px rgba(255, 30, 158, 0.8));
+        }
+
+        div.stButton:active,
+        [data-testid="stPills"] [data-baseweb="button-group"] > div:active {
+            transform: translateY(3px);
+            filter: drop-shadow(0 2px 0 #005F6B) drop-shadow(0 0 8px rgba(0, 229, 255, 0.7));
+        }
+
         div.stButton > button,
-        div.stButton > button[kind="primary"] {
-            background-color: #00E5FF !important;
+        div.stButton > button[kind="primary"],
+        [data-testid="stPills"] button {
+            background: linear-gradient(145deg, #4DF3FF 0%, #00E5FF 55%, #00B8D4 100%) !important;
             color: #000000 !important;
             border: 2px solid #FF1E9E !important;
-            border-radius: 8px !important;
-            box-shadow: 0 0 12px rgba(0, 229, 255, 0.45), 0 0 6px rgba(255, 30, 158, 0.45) !important;
+            border-radius: 0px !important;
+            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%) !important;
+            padding: 0.65rem 1.85rem !important;
             font-weight: 800 !important;
             letter-spacing: 0.03em;
-            padding: 0.55rem 1.35rem !important;
-            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease !important;
-        }
-
-        div.stButton > button:hover,
-        div.stButton > button[kind="primary"]:hover {
-            background-color: #4DF0FF !important;
-            color: #000000 !important;
-            border-color: #FF5EC4 !important;
-            transform: translateY(-2px) !important;
-            box-shadow: 0 0 18px rgba(0, 229, 255, 0.75), 0 0 12px rgba(255, 30, 158, 0.7) !important;
-        }
-
-        div.stButton > button:active,
-        div.stButton > button[kind="primary"]:active {
-            transform: translateY(0px) scale(0.99) !important;
-        }
-
-        /* Preset pills styled as neon sky-blue with neon pink outline */
-        [data-testid="stPills"] button,
-        [data-baseweb="tag"] {
-            background-color: #00E5FF !important;
-            color: #000000 !important;
-            border: 1.5px solid #FF1E9E !important;
-            border-radius: 8px !important;
-            font-weight: 700 !important;
         }
 
         [data-testid="stPills"] button[aria-pressed="true"] {
-            background-color: #7CF6FF !important;
+            background: linear-gradient(145deg, #99F8FF 0%, #00E5FF 65%, #0097A7 100%) !important;
             color: #000000 !important;
-            border: 2px solid #FF1E9E !important;
-            box-shadow: 0 0 12px rgba(255, 30, 158, 0.65) !important;
+            outline: 2px solid #FF1E9E !important;
         }
 
-        /* Text area & inputs on pure black with neon pink border */
         textarea,
         [data-baseweb="textarea"] > div,
         [data-baseweb="input"] > div {
@@ -111,7 +101,6 @@ st.markdown(
             border-radius: 8px !important;
         }
 
-        /* Verdict card */
         .verdict-box {
             animation: settleIn 0.3s ease-out both;
             background: #07080C;
@@ -123,15 +112,9 @@ st.markdown(
             box-shadow: 0 0 14px rgba(255, 30, 158, 0.22);
         }
 
-        .verdict-real {
-            border-left-color: #00E5FF;
-        }
+        .verdict-real { border-left-color: #00E5FF; }
+        .verdict-fake { border-left-color: #FF1E9E; }
 
-        .verdict-fake {
-            border-left-color: #FF1E9E;
-        }
-
-        /* Confidence progress track */
         .bar-track {
             width: 100%;
             height: 11px;
@@ -142,19 +125,9 @@ st.markdown(
             overflow: hidden;
         }
 
-        .bar-fill-real {
-            height: 100%;
-            background: #00E5FF;
-            transition: width 0.45s ease;
-        }
+        .bar-fill-real { height: 100%; background: #00E5FF; transition: width 0.45s ease; }
+        .bar-fill-fake { height: 100%; background: #FF1E9E; transition: width 0.45s ease; }
 
-        .bar-fill-fake {
-            height: 100%;
-            background: #FF1E9E;
-            transition: width 0.45s ease;
-        }
-
-        /* Trigger-word chips */
         .word-chip {
             display: inline-flex;
             align-items: center;
@@ -173,21 +146,9 @@ st.markdown(
             box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
         }
 
-        .chip-fake {
-            background: #1A0412;
-            color: #FF79C6;
-        }
-
-        .chip-real {
-            background: #031922;
-            color: #00E5FF;
-        }
-
-        .chip-score {
-            font-family: monospace;
-            font-size: 0.75rem;
-            opacity: 0.9;
-        }
+        .chip-fake { background: #1A0412; color: #FF79C6; }
+        .chip-real { background: #031922; color: #00E5FF; }
+        .chip-score { font-family: monospace; font-size: 0.75rem; opacity: 0.9; }
     </style>
     """,
     unsafe_allow_html=True,
