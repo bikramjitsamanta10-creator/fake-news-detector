@@ -209,7 +209,7 @@ if analyze_clicked:
 
         tab_explain, tab_details = st.tabs(["Trigger Word Breakdown", "Cleaned Input Preview"])
 
-with tab_explain:
+        with tab_explain:
             c1, c2 = st.columns(2)
             with c1:
                 st.markdown("#### Signals Pushing Toward FAKE")
