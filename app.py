@@ -24,12 +24,26 @@ st.markdown(
             }
         }
 
-        /* Editorial masthead */
+        /* Full black canvas & sidebar */
+        [data-testid="stAppViewContainer"],
+        [data-testid="stHeader"] {
+            background-color: #000000 !important;
+            color: #F8FAFC !important;
+        }
+
+        [data-testid="stSidebar"] {
+            background-color: #050608 !important;
+            border-right: 1.5px solid #FF1E9E !important;
+        }
+
+        /* Masthead with neon pink border */
         .masthead {
             animation: settleIn 0.35s ease-out both;
-            border-top: 3px solid #18181B;
-            border-bottom: 1px solid #C8BFA8;
-            padding: 1rem 0 1.15rem 0;
+            background: #06070A;
+            border: 1.5px solid #FF1E9E;
+            box-shadow: 0 0 14px rgba(255, 30, 158, 0.25);
+            border-radius: 8px;
+            padding: 1.15rem 1.4rem;
             margin-bottom: 1.25rem;
         }
 
@@ -38,87 +52,105 @@ st.markdown(
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: #C84B31;
+            color: #FF1E9E;
             margin-bottom: 0.35rem;
         }
 
-        /* Compact sharp-cornered primary button with tactile offset shadow */
+        /* Neon sky-blue buttons with neon pink outline */
+        div.stButton > button,
         div.stButton > button[kind="primary"] {
-            width: auto !important;
-            min-width: 210px;
-            background-color: #C84B31 !important;
-            color: #FFFDF9 !important;
-            border: 1.5px solid #18181B !important;
-            border-radius: 2px !important;
-            box-shadow: 4px 4px 0px #18181B !important;
-            font-weight: 700 !important;
+            background-color: #00E5FF !important;
+            color: #000000 !important;
+            border: 2px solid #FF1E9E !important;
+            border-radius: 8px !important;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.45), 0 0 6px rgba(255, 30, 158, 0.45) !important;
+            font-weight: 800 !important;
             letter-spacing: 0.03em;
             padding: 0.55rem 1.35rem !important;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease !important;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease !important;
         }
 
+        div.stButton > button:hover,
         div.stButton > button[kind="primary"]:hover {
-            background-color: #A83820 !important;
-            transform: translate(2px, 2px) !important;
-            box-shadow: 2px 2px 0px #18181B !important;
+            background-color: #4DF0FF !important;
+            color: #000000 !important;
+            border-color: #FF5EC4 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.75), 0 0 12px rgba(255, 30, 158, 0.7) !important;
         }
 
+        div.stButton > button:active,
         div.stButton > button[kind="primary"]:active {
-            transform: translate(4px, 4px) !important;
-            box-shadow: 0px 0px 0px #18181B !important;
+            transform: translateY(0px) scale(0.99) !important;
         }
 
-        /* Square off preset pills/chips */
+        /* Preset pills styled as neon sky-blue with neon pink outline */
         [data-testid="stPills"] button,
         [data-baseweb="tag"] {
-            border-radius: 2px !important;
-            border: 1px solid #18181B !important;
+            background-color: #00E5FF !important;
+            color: #000000 !important;
+            border: 1.5px solid #FF1E9E !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
         }
 
         [data-testid="stPills"] button[aria-pressed="true"] {
-            background-color: #18181B !important;
-            color: #F4EFE6 !important;
-            border-color: #18181B !important;
+            background-color: #7CF6FF !important;
+            color: #000000 !important;
+            border: 2px solid #FF1E9E !important;
+            box-shadow: 0 0 12px rgba(255, 30, 158, 0.65) !important;
+        }
+
+        /* Text area & inputs on pure black with neon pink border */
+        textarea,
+        [data-baseweb="textarea"] > div,
+        [data-baseweb="input"] > div {
+            background-color: #050608 !important;
+            color: #F8FAFC !important;
+            border-color: #FF1E9E !important;
+            border-radius: 8px !important;
         }
 
         /* Verdict card */
         .verdict-box {
             animation: settleIn 0.3s ease-out both;
-            border: 1.5px solid #18181B;
+            background: #07080C;
+            border: 1.5px solid #FF1E9E;
             border-left-width: 6px;
-            border-radius: 2px;
+            border-radius: 8px;
             padding: 1rem 1.25rem;
             margin: 0.85rem 0 1rem 0;
-            background: #FFFDF9;
+            box-shadow: 0 0 14px rgba(255, 30, 158, 0.22);
         }
 
         .verdict-real {
-            border-left-color: #15803D;
+            border-left-color: #00E5FF;
         }
 
         .verdict-fake {
-            border-left-color: #C84B31;
+            border-left-color: #FF1E9E;
         }
 
         /* Confidence progress track */
         .bar-track {
             width: 100%;
-            height: 10px;
-            background: #E5DEC9;
-            border: 1px solid #18181B;
+            height: 11px;
+            background: #11131A;
+            border: 1px solid #FF1E9E;
+            border-radius: 999px;
             margin-top: 0.65rem;
             overflow: hidden;
         }
 
         .bar-fill-real {
             height: 100%;
-            background: #15803D;
+            background: #00E5FF;
             transition: width 0.45s ease;
         }
 
         .bar-fill-fake {
             height: 100%;
-            background: #C84B31;
+            background: #FF1E9E;
             transition: width 0.45s ease;
         }
 
@@ -127,33 +159,34 @@ st.markdown(
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            padding: 0.28rem 0.55rem;
-            margin: 0.2rem;
-            border-radius: 2px;
+            padding: 0.3rem 0.6rem;
+            margin: 0.22rem;
+            border-radius: 6px;
             font-size: 0.84rem;
-            font-weight: 600;
-            border: 1px solid #18181B;
-            transition: transform 0.12s ease;
+            font-weight: 700;
+            border: 1.5px solid #FF1E9E;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }
 
         .word-chip:hover {
             transform: translateY(-2px);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
         }
 
         .chip-fake {
-            background: #FDE8E4;
-            color: #991B1B;
+            background: #1A0412;
+            color: #FF79C6;
         }
 
         .chip-real {
-            background: #DCFCE7;
-            color: #166534;
+            background: #031922;
+            color: #00E5FF;
         }
 
         .chip-score {
             font-family: monospace;
             font-size: 0.75rem;
-            opacity: 0.85;
+            opacity: 0.9;
         }
     </style>
     """,
@@ -224,13 +257,13 @@ with st.sidebar:
         "which words or bigrams pushed the score toward Fake or Real."
     )
 
-# Editorial Masthead
+# Masthead
 st.markdown(
     """
     <div class="masthead">
         <div class="kicker">Explainable NLP Classifier</div>
-        <h1 style="margin: 0 0 0.35rem 0; font-size: 2rem;">TruthPulse Fake News Analyzer</h1>
-        <p style="margin: 0; color: #3F3F46; font-size: 0.98rem;">
+        <h1 style="margin: 0 0 0.35rem 0; font-size: 2rem; color: #F8FAFC;">TruthPulse Fake News Analyzer</h1>
+        <p style="margin: 0; color: #CBD5E1; font-size: 0.98rem;">
             Paste any headline or news passage to classify <strong>Fake</strong> vs. <strong>Real</strong> probability
             and inspect the exact words &amp; bigrams driving the prediction.
         </p>
@@ -286,7 +319,7 @@ if analyze_clicked:
 
         verdict_class = "verdict-real" if is_real else "verdict-fake"
         verdict_title = "LIKELY REAL NEWS" if is_real else "LIKELY FAKE NEWS"
-        verdict_color = "#15803D" if is_real else "#C84B31"
+        verdict_color = "#00E5FF" if is_real else "#FF1E9E"
         bar_class = "bar-fill-real" if is_real else "bar-fill-fake"
 
         st.markdown(
@@ -294,7 +327,7 @@ if analyze_clicked:
             <div class="verdict-box {verdict_class}">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
                     <span style="font-size:1.25rem; font-weight:800; color:{verdict_color};">{verdict_title}</span>
-                    <span style="font-size:1rem; font-weight:700; color:#18181B;">Confidence: {confidence:.1f}%</span>
+                    <span style="font-size:1rem; font-weight:700; color:#F8FAFC;">Confidence: {confidence:.1f}%</span>
                 </div>
                 <div class="bar-track">
                     <div class="{bar_class}" style="width: {confidence:.1f}%;"></div>
