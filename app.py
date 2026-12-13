@@ -28,30 +28,30 @@ st.markdown(
         [data-testid="stPills"] [data-baseweb="button-group"] > div {
             position: relative;
             display: inline-block;
-            filter: drop-shadow(5px 6px 0px #FF1E9E) drop-shadow(0 0 14px rgba(255, 30, 158, 0.75));
+            filter: drop-shadow(3px 4px 0px rgba(255, 30, 158, 0.72)) drop-shadow(0 0 6px rgba(255, 30, 158, 0.25));
             transition: transform 0.12s ease, filter 0.12s ease;
         }
 
         div.stButton:hover,
         [data-testid="stPills"] [data-baseweb="button-group"] > div:hover {
-            transform: translate(-1px, -2px);
-            filter: drop-shadow(7px 8px 0px #FF1E9E) drop-shadow(0 0 20px rgba(255, 30, 158, 0.95));
+            transform: translate(-1px, -1px);
+            filter: drop-shadow(4px 5px 0px rgba(255, 30, 158, 0.85)) drop-shadow(0 0 9px rgba(255, 30, 158, 0.35));
         }
 
         div.stButton:active,
         [data-testid="stPills"] [data-baseweb="button-group"] > div:active {
-            transform: translate(3px, 4px);
-            filter: drop-shadow(2px 2px 0px #FF1E9E) drop-shadow(0 0 10px rgba(0, 229, 255, 0.85));
+            transform: translate(2px, 2px);
+            filter: drop-shadow(1px 1px 0px rgba(255, 30, 158, 0.65)) drop-shadow(0 0 4px rgba(0, 229, 255, 0.3));
         }
 
         div.stButton > button,
         div.stButton > button[kind="primary"],
         [data-testid="stPills"] button {
-            background: #00E5FF !important;
-            color: #000000 !important;
+            background: #22D3EE !important;
+            color: #061018 !important;
             border: none !important;
             border-radius: 0px !important;
-            box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.45), 0 0 16px rgba(0, 229, 255, 0.75) !important;
+            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.22), 0 0 6px rgba(34, 211, 238, 0.28) !important;
             clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px) !important;
             padding: 0.65rem 1.5rem !important;
             font-weight: 800 !important;
@@ -60,13 +60,13 @@ st.markdown(
         }
 
         [data-testid="stPills"] button[aria-pressed="true"] {
-            background: #38ECFF !important;
-            color: #000000 !important;
-            box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.65), 0 0 20px rgba(0, 229, 255, 0.95) !important;
+            background: #67E8F9 !important;
+            color: #061018 !important;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.32), 0 0 8px rgba(34, 211, 238, 0.38) !important;
         }
 
         .masthead {
-            border-left: 4px solid #00E5FF;
+            border-left: 4px solid #22D3EE;
             padding: 0.35rem 0 0.35rem 1rem;
             margin-bottom: 1rem;
         }
@@ -75,7 +75,7 @@ st.markdown(
             font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.12em;
-            color: #00E5FF;
+            color: #22D3EE;
             font-weight: 700;
             margin-bottom: 0.2rem;
         }
@@ -84,22 +84,22 @@ st.markdown(
             border-radius: 8px;
             padding: 1rem 1.2rem;
             margin: 0.9rem 0 1rem 0;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.25);
         }
 
         .verdict-real {
-            border-color: rgba(0, 229, 255, 0.65);
+            border-color: rgba(34, 211, 238, 0.45);
         }
 
         .verdict-fake {
-            border-color: rgba(255, 30, 158, 0.65);
+            border-color: rgba(244, 114, 182, 0.45);
         }
 
         .bar-track {
             width: 100%;
             height: 10px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.09);
             border-radius: 999px;
             overflow: hidden;
             margin-top: 0.7rem;
@@ -107,16 +107,16 @@ st.markdown(
 
         .bar-fill-real {
             height: 100%;
-            background: #00E5FF;
+            background: #22D3EE;
         }
 
         .bar-fill-fake {
             height: 100%;
-            background: #FF1E9E;
+            background: #F472B6;
         }
 
         .ad-banner {
-            border: 1px dashed rgba(148, 163, 184, 0.38);
+            border: 1px dashed rgba(148, 163, 184, 0.35);
             background: rgba(15, 23, 42, 0.55);
             border-radius: 6px;
             padding: 0.6rem 0.9rem;
