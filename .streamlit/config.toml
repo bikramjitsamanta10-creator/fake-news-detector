@@ -1,7 +1,14 @@
 [theme]
 base = "dark"
-primaryColor = "#3B82F6"
+primaryColor = "#38BDF8"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#111827"
+textColor = "#F8FAFC"
+borderColor = "#1E293B"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "0.75rem"
+
+[theme.sidebar]
 backgroundColor = "#0F172A"
 secondaryBackgroundColor = "#1E293B"
-textColor = "#F8FAFC"
-font = "sans serif"
