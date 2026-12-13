@@ -79,7 +79,8 @@ def load_artifacts():
 
 
 def clean_text(text: str) -> str:
-    return re.sub(r"^[A-Z\s]+\(Reuters\)\s*-\s*", "", text.strip())
+    cleaned = text.strip().strip('"').strip("'").strip()
+    return re.sub(r"^[A-Z\s]+\(Reuters\)\s*-\s*", "", cleaned)
 
 
 def explain_prediction(text: str, model, vectorizer, top_n: int = 8):
