@@ -129,6 +129,11 @@ SAMPLES = {
     "Custom Input": "",
 }
 
+PLAN_QUOTAS = {
+    "Free (Ads)": 15,
+    "Pro (Ad-Free)": 100,
+}
+
 
 @st.cache_resource
 def load_artifacts():
@@ -169,9 +174,16 @@ def explain_prediction(text: str, model, vectorizer, top_n: int = 8):
     )
 
 
+if "checks_used" not in st.session_state:
+    st.session_state.checks_used = 0
+if "article_text" not in st.session_state:
+    st.session_state.article_text = SAMPLES["Sensationalist Hook"]
+
 with st.sidebar:
     st.markdown("### Plan")
-    plan = st.radio("Mode", ["Free (Ads)", "Pro (Ad-Free)"], index=0)
+    plan = st.radio("Mode", list(PLAN_QUOTAS.keys()), index=0)
+    quota_limit = PLAN_QUOTAS[plan]
+    st.caption(f"Session checks: {st.session_state.checks_used} / {quota_limit}")
     st.divider()
     st.markdown("### Model Telemetry")
     st.metric("Test Accuracy", "99.01%", "0.99 F1 Score")
@@ -200,14 +212,11 @@ st.markdown(
 
 if plan == "Free (Ads)":
     st.markdown(
-        '<div class="ad-banner"><strong>Ad</strong> · Upgrade to <strong>Pro (Ad-Free)</strong> in the sidebar to remove ads.</div>',
+        '<div class="ad-banner"><strong>Ad</strong> · Upgrade to <strong>Pro (Ad-Free)</strong> in the sidebar for ad-free use and higher check limits.</div>',
         unsafe_allow_html=True,
     )
 
 model, vectorizer = load_artifacts()
-
-if "article_text" not in st.session_state:
-    st.session_state.article_text = SAMPLES["Sensationalist Hook"]
 
 selected_preset = st.pills(
     "Quick test presets:",
@@ -233,7 +242,13 @@ analyze_clicked = st.button("Analyze Article", type="primary")
 if analyze_clicked:
     if not article_input.strip():
         st.warning("Please enter a headline or article passage first.")
+    elif st.session_state.checks_used >= quota_limit:
+        st.warning(
+            f"Session check limit ({quota_limit}) reached for **{plan}**. "
+            "Switch to **Pro (Ad-Free)** in the sidebar to increase your limit."
+        )
     else:
+        st.session_state.checks_used += 1
         with st.status("Running NLP pipeline...", expanded=False) as status:
             st.write("Cleaning text & stripping dateline prefixes...")
             time.sleep(0.15)
@@ -258,56 +273,3 @@ if analyze_clicked:
             f"""
             <div class="verdict-box {verdict_class}">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                    <span style="font-size:1.25rem; font-weight:800; color:{verdict_color};">{verdict_title}</span>
-                    <span style="font-size:1rem; font-weight:700; color:#F8FAFC;">Confidence: {confidence:.1f}%</span>
-                </div>
-                <div class="bar-track">
-                    <div class="{bar_class}" style="width: {confidence:.1f}%;"></div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        if abs(real_prob - 50.0) < 8.0 or (len(top_fake) + len(top_real)) <= 2:
-            st.info("Borderline or low-signal score—short text or few matched words can sit near 50%.")
-
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Real Probability", f"{real_prob:.1f}%")
-        m2.metric("Fake Probability", f"{fake_prob:.1f}%")
-        m3.metric("Matched Signals", f"{len(top_fake) + len(top_real)} terms")
-
-        tab_explain, tab_details = st.tabs(["Trigger Word Breakdown", "Cleaned Input Preview"])
-
-        with tab_explain:
-            c1, c2 = st.columns(2)
-            with c1:
-                st.markdown("#### Signals Pushing Toward FAKE")
-                if top_fake:
-                    chips_html = "".join(
-                        f'<span style="display:inline-block; background:#1A0412; color:#FF79C6; '
-                        f'border:1.5px solid #FF1E9E; border-radius:4px; padding:4px 9px; '
-                        f'margin:4px 6px 4px 0; font-family:monospace; font-size:0.84rem; font-weight:700;">'
-                        f'{w} &nbsp;<span style="opacity:0.85;">{s:.2f}</span></span>'
-                        for w, s in top_fake
-                    )
-                    st.markdown(chips_html, unsafe_allow_html=True)
-                else:
-                    st.caption("No negative-weight terms matched in this passage.")
-
-            with c2:
-                st.markdown("#### Signals Pushing Toward REAL")
-                if top_real:
-                    chips_html = "".join(
-                        f'<span style="display:inline-block; background:#031922; color:#00E5FF; '
-                        f'border:1.5px solid #00E5FF; border-radius:4px; padding:4px 9px; '
-                        f'margin:4px 6px 4px 0; font-family:monospace; font-size:0.84rem; font-weight:700;">'
-                        f'{w} &nbsp;<span style="opacity:0.85;">+{s:.2f}</span></span>'
-                        for w, s in top_real
-                    )
-                    st.markdown(chips_html, unsafe_allow_html=True)
-                else:
-                    st.caption("No positive-weight terms matched in this passage.")
-
-        with tab_details:
-            st.code(clean_text(article_input), language="text")
