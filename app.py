@@ -13,6 +13,17 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+        .stApp,
+        [data-testid="stAppViewContainer"],
+        [data-testid="stHeader"] {
+            background-color: #0A0F1A !important;
+        }
+
+        [data-testid="stSidebar"] {
+            background-color: #070B14 !important;
+            border-right: 1px solid rgba(148, 163, 184, 0.16) !important;
+        }
+
         div.stButton,
         [data-testid="stPills"] [data-baseweb="button-group"] > div {
             position: relative;
@@ -73,7 +84,7 @@ st.markdown(
             border-radius: 8px;
             padding: 1rem 1.2rem;
             margin: 0.9rem 0 1rem 0;
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(148, 163, 184, 0.28);
         }
 
@@ -105,12 +116,18 @@ st.markdown(
         }
 
         .ad-banner {
-            border: 1px dashed rgba(255, 30, 158, 0.5);
+            border: 1px dashed rgba(148, 163, 184, 0.38);
+            background: rgba(15, 23, 42, 0.55);
             border-radius: 6px;
             padding: 0.6rem 0.9rem;
             margin-bottom: 1rem;
             font-size: 0.85rem;
             color: #CBD5E1;
+        }
+
+        .ad-banner strong:first-child {
+            color: #FBBF24;
+            letter-spacing: 0.05em;
         }
     </style>
     """,
