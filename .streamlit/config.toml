@@ -1,14 +1,14 @@
 [theme]
-base = "dark"
-primaryColor = "#38BDF8"
-backgroundColor = "#0B1120"
-secondaryBackgroundColor = "#111827"
-textColor = "#F8FAFC"
-borderColor = "#1E293B"
+base = "light"
+primaryColor = "#C84B31"
+backgroundColor = "#F4EFE6"
+secondaryBackgroundColor = "#EAE2D3"
+textColor = "#18181B"
+borderColor = "#D6CEC0"
 showWidgetBorder = true
 showSidebarBorder = true
-baseRadius = "0.75rem"
+baseRadius = "2px"
 
 [theme.sidebar]
-backgroundColor = "#0F172A"
-secondaryBackgroundColor = "#1E293B"
+backgroundColor = "#EAE2D3"
+secondaryBackgroundColor = "#DFD5C3"
